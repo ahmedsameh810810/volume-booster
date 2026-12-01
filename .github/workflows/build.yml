@@ -60,7 +60,7 @@ jobs:
           }
           EOF
           cat > app/src/main/res/values/strings.xml <<'EOF'
-          <resources><string name="app_name">رافع الصوت</string></resources>
+          <resources><string name="app_name">Volume Booster</string></resources>
           EOF
           cat > app/src/main/AndroidManifest.xml <<'EOF'
           <manifest xmlns:android="http://schemas.android.com/apk/res/android">
@@ -129,8 +129,8 @@ jobs:
                   }
                   PendingIntent pi = PendingIntent.getActivity(this, 0, new Intent(this, MainActivity.class),
                           PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
-                  b.setContentTitle("رافع الصوت شغال: " + percent + "%")
-                   .setContentText("اضغط للتعديل")
+                  b.setContentTitle("Volume Booster on: " + percent + "%")
+                   .setContentText("Tap to adjust")
                    .setSmallIcon(android.R.drawable.ic_lock_silent_mode_off)
                    .setContentIntent(pi)
                    .setOngoing(true);
@@ -188,7 +188,7 @@ jobs:
                   root.setBackgroundColor(Color.parseColor("#101820"));
                   root.setPadding(48, 96, 48, 48);
 
-                  TextView title = text("رافع الصوت", 28, Color.WHITE);
+                  TextView title = text("Volume Booster", 28, Color.WHITE);
                   root.addView(title);
 
                   big = text("0%", 72, Color.parseColor("#FFB703"));
@@ -205,7 +205,7 @@ jobs:
                   int[] presets = {0, 50, 100, 150, 200};
                   for (final int p : presets) {
                       Button bt = new Button(this);
-                      bt.setText(p == 0 ? "إيقاف" : p + "%");
+                      bt.setText(p == 0 ? "Off" : p + "%");
                       bt.setOnClickListener(new View.OnClickListener() {
                           public void onClick(View v) { bar.setProgress(p); }
                       });
@@ -215,9 +215,9 @@ jobs:
 
                   status = text("", 16, Color.LTGRAY);
                   root.addView(status);
-                  TextView warn = text("تنبيه: الصوت العالي ممكن يضر السماعة والودن. زوّد بالتدريج.", 14, Color.parseColor("#FF6B6B"));
+                  TextView warn = text("Warning: very loud sound can damage your speaker and your hearing. Increase gradually.", 14, Color.parseColor("#FF6B6B"));
                   root.addView(warn);
-                  TextView tip = text("ارفع صوت الموبايل الأساسي للآخر الأول، وبعدين زوّد من هنا. الرفع شغال مع الموسيقى والفيديو والألعاب.", 14, Color.GRAY);
+                  TextView tip = text("Tip: set your phone's normal volume to max first, then boost here. Works with music, video and games.", 14, Color.GRAY);
                   root.addView(tip);
 
                   bar.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
@@ -246,10 +246,10 @@ jobs:
                   i.putExtra("p", p);
                   if (p > 0) {
                       if (Build.VERSION.SDK_INT >= 26) startForegroundService(i); else startService(i);
-                      status.setText("شغال");
+                      status.setText("Active");
                   } else {
                       stopService(i);
-                      status.setText("متوقف");
+                      status.setText("Off");
                   }
               }
           }
@@ -269,7 +269,7 @@ jobs:
               android:layout_height="match_parent"
               android:background="@drawable/wbg"
               android:gravity="center"
-              android:text="ريستارت رافع الصوت"
+              android:text="Restart Booster"
               android:textColor="#101820"
               android:textStyle="bold"
               android:textSize="14sp" />
@@ -296,8 +296,8 @@ jobs:
           EOF
           cat > app/src/main/res/values/strings.xml <<'EOF'
           <resources>
-              <string name="app_name">رافع الصوت</string>
-              <string name="restart">ريستارت</string>
+              <string name="app_name">Volume Booster</string>
+              <string name="restart">Restart</string>
           </resources>
           EOF
           cat > app/src/main/java/com/ahmed/boost/RestartActivity.java <<'EOF'
